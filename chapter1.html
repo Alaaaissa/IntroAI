@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 1 — Overview of AI · IntroAI</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <script>
+    MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['$$', '$$'], ['\\[', '\\]']] } };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+</head>
+<body data-chapter="chapter1">
+  <div class="topbar">
+    <div class="container">
+      <div class="brand">Intro<span class="dot">AI</span></div>
+      <nav class="topnav">
+        <a href="index.html">← All chapters</a>
+        <a href="#concepts">Concepts</a>
+        <a href="#watch">Watch</a>
+        <a href="#test">Test</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- sticky in-chapter progress (driven by your confidence ratings) -->
+  <div class="chapter-progress">
+    <div class="container">
+      <span class="cp-label">0 / 9 concepts reviewed</span>
+      <div class="cp-track"><div class="cp-fill"></div></div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Study plan</a> / Chapter 1</div>
+
+    <header class="chapter-hero">
+      <span class="pill">Chapter 1 · Foundations · Math load: light</span>
+      <h1>Overview of AI</h1>
+      <p style="color:var(--ink-soft); font-size:18px; max-width:760px;">
+        This chapter is your vocabulary and mental map. No heavy math — the goal is to look at any "AI" system
+        and say <i>what kind of problem it is</i> and <i>what building blocks it uses</i>. Memorize the terms here;
+        everything later hangs off them.
+      </p>
+      <ul class="objectives">
+        <li>Explain why there's no single definition of "intelligence"</li>
+        <li>Name and distinguish the building blocks of intelligent behavior</li>
+        <li>Tell deduction from induction, and learning from prediction</li>
+        <li>Place any AI method into symbolic, statistical, or neural AI</li>
+        <li>List the non-technical concerns that come with AI</li>
+      </ul>
+    </header>
+
+    <div class="howto">
+      <div class="ic">🎯</div>
+      <div>
+        <b>Use this page actively — don't just read it.</b> Reading feels productive but barely sticks. For each concept:
+        <ul>
+          <li><b>Try the 🧠 recall card first</b> (answer in your head <i>before</i> you open it).</li>
+          <li><b>Write the idea in your own words</b> in the box — the single best test of understanding (it auto-saves).</li>
+          <li><b>Rate your confidence.</b> Anything you mark “😕 Shaky” lands in a review list right before the test.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ===================== CONCEPTS ===================== -->
+    <div id="concepts">
+
+      <!-- 1.1 -->
+      <div class="concept" id="c-intelligence">
+        <h2 data-concept-title="intelligence"><span class="idx">1.1</span> What is "intelligence"?</h2>
+        <p>
+          There is <strong>no single, agreed definition</strong> of intelligence — it means different things in
+          different contexts (learning, reasoning, planning, creativity, perception…). Psychologist
+          <strong>Howard Gardner</strong> even argued there are <em>multiple</em> intelligences (linguistic,
+          logical-mathematical, spatial, musical, interpersonal…). For an agent, a useful working idea is:
+          <em>its actions are appropriate for its goals and circumstances, it adapts, it learns from experience,
+          and it copes with limited perception and computation.</em>
+        </p>
+        <figure>
+          <img src="data/export/Mindmap.png" alt="Mindmap of associations with the word intelligence" />
+          <figcaption>A mindmap of what people associate with "intelligence" — note how broad it is.</figcaption>
+        </figure>
+        <p>
+          Instead of arguing the word, this course uses concrete <strong>building blocks</strong> of intelligent
+          behavior — and you'll meet all of them in this chapter:
+        </p>
+        <figure class="diagram">
+          <svg viewBox="0 0 820 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Building blocks of intelligent behavior">
+            <rect x="320" y="98" width="180" height="54" rx="12" fill="#1c2034"/>
+            <text x="410" y="131" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Intelligent behaviour</text>
+            <!-- blocks -->
+            <g font-size="13" fill="#1c2034">
+              <rect x="40"  y="30"  width="160" height="44" rx="10" fill="#eef1ff" stroke="#6c8cff"/><text x="120" y="57"  text-anchor="middle">Perception</text>
+              <rect x="40"  y="176" width="160" height="44" rx="10" fill="#eef1ff" stroke="#6c8cff"/><text x="120" y="203" text-anchor="middle">Knowledge &amp; Model</text>
+              <rect x="330" y="20"  width="160" height="40" rx="10" fill="#f1e9ff" stroke="#9b6cff"/><text x="410" y="45"  text-anchor="middle">Reasoning</text>
+              <rect x="330" y="190" width="160" height="40" rx="10" fill="#f1e9ff" stroke="#9b6cff"/><text x="410" y="215" text-anchor="middle">Planning</text>
+              <rect x="620" y="30"  width="160" height="44" rx="10" fill="#e7faf2" stroke="#34d399"/><text x="700" y="57"  text-anchor="middle">Learning</text>
+              <rect x="620" y="176" width="160" height="44" rx="10" fill="#e7faf2" stroke="#34d399"/><text x="700" y="203" text-anchor="middle">Control</text>
+            </g>
+            <g stroke="#c7cdf0" stroke-width="1.5" fill="none">
+              <line x1="200" y1="52"  x2="320" y2="112"/>
+              <line x1="200" y1="198" x2="320" y2="140"/>
+              <line x1="410" y1="60"  x2="410" y2="98"/>
+              <line x1="410" y1="190" x2="410" y2="152"/>
+              <line x1="500" y1="120" x2="620" y2="52"/>
+              <line x1="500" y1="130" x2="620" y2="198"/>
+            </g>
+          </svg>
+          <figcaption>The building blocks of intelligent behavior used throughout this course (my own diagram).</figcaption>
+        </figure>
+
+        <details class="recall">
+          <summary>Quick recall: is there one agreed definition of intelligence? <span class="hint-tag">try first</span></summary>
+          <div class="answer">No — there is no unique definition; it depends on context and domain. That's exactly why the course works with concrete <b>building blocks</b> instead.</div>
+        </details>
+
+        <div class="concept-foot">
+          <div class="confidence" data-concept="intelligence">
+            <span class="clabel">How well do you know this?</span>
+            <button class="conf-btn" data-v="1">😕 Shaky</button>
+            <button class="conf-btn" data-v="2">🙂 OK</button>
+            <button class="conf-btn" data-v="3">😎 Solid</button>
+          </div>
+          <label class="se-label">✍️ Explain it in your own words (auto-saves):</label>
+          <textarea class="self-explain" data-concept="intelligence" placeholder="Why does this course avoid defining 'intelligence' directly?"></textarea>
+        </div>
+      </div>
+
+      <!-- 1.2 -->
+      <div class="concept" id="c-knowledge">
+        <h2 data-concept-title="knowledge"><span class="idx">1.2</span> Knowledge &amp; Model</h2>
+        <p>
+          <strong>Knowledge</strong> is a collection of <em>modeled</em> facts and assumptions about the world:
+          data, logical relations, known statistical relations. A <strong>model</strong> is an
+          <em>abstraction</em> of part of the world — it only describes <em>some</em> aspect, and is only valid
+          under <em>specific conditions</em>. A model is never the whole truth; it's a useful simplification.
+        </p>
+        <figure>
+          <img src="data/export/Model.svg" alt="A model as an abstraction of the real world" />
+          <figcaption>A model captures one aspect of reality under certain conditions — not everything.</figcaption>
+        </figure>
+        <div class="callout analogy">
+          <span class="label">Analogy</span>
+          A subway map is a model: perfect for catching the right train, useless for real distances or street layout.
+          It's valid <b>for one purpose, under conditions</b> — like every model.
+        </div>
+
+        <details class="recall">
+          <summary>Quick recall: what's the difference between knowledge and a model? <span class="hint-tag">try first</span></summary>
+          <div class="answer">Knowledge = the collection of modeled facts/relations about the world. A model = an abstraction of <i>part</i> of the world, valid only under specific conditions.</div>
+        </details>
+
+        <div class="concept-foot">
+          <div class="confidence" data-concept="knowledge">
+            <span class="clabel">How well do you know this?</span>
+            <button class="conf-btn" data-v="1">😕 Shaky</button>
+            <button class="conf-btn" data-v="2">🙂 OK</button>
+            <button class="conf-btn" data-v="3">😎 Solid</button>
+          </div>
+          <label class="se-label">✍️ Explain it in your own words (auto-saves):</label>
+          <textarea class="self-explain" data-concept="knowledge" placeholder="What makes something 'just a model'?"></textarea>
+        </div>
+      </div>
+
+      <!-- 1.3 -->
+      <div class="concept" id="c-deduction">
+        <h2 data-concept-title="deduction"><span class="idx">1.3</span> Deduction vs Induction</h2>
+        <p>
+          <strong>Deduction</strong>: a specific conclusion follows <em>necessarily</em> from general premises —
+          the conclusion is <b>certain</b>. It is the <b>application of facts</b>.
+          <strong>Induction</strong>: drawing <em>general</em> conclusions from specific observations — the
+          conclusion involves <b>uncertainty</b>. It is a <b>generalization from observations</b>.
+        </p>
+        <figure class="diagram">
+          <svg viewBox="0 0 820 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Deduction versus induction">
+            <defs>
+              <marker id="diB" markerWidth="10" markerHeight="8" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#6c8cff"/></marker>
+              <marker id="diP" markerWidth="10" markerHeight="8" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#9b6cff"/></marker>
+            </defs>
+            <line x1="410" y1="20" x2="410" y2="282" stroke="#dde1f4" stroke-dasharray="4 5"/>
+            <!-- Deduction -->
+            <text x="205" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2034">DEDUCTION — certain ✓</text>
+            <rect x="105" y="56" width="200" height="50" rx="10" fill="#eef1ff" stroke="#6c8cff"/>
+            <text x="205" y="86" text-anchor="middle" font-size="13" fill="#1c2034">General rules / premises</text>
+            <line x1="205" y1="106" x2="205" y2="166" stroke="#6c8cff" stroke-width="2" marker-end="url(#diB)"/>
+            <rect x="120" y="170" width="170" height="50" rx="10" fill="#e7faf2" stroke="#34d399"/>
+            <text x="205" y="200" text-anchor="middle" font-size="13" fill="#1c2034">Specific conclusion</text>
+            <text x="205" y="252" text-anchor="middle" font-size="12" fill="#6b7194">general → specific</text>
+            <!-- Induction -->
+            <text x="615" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2034">INDUCTION — uncertain ~</text>
+            <rect x="450" y="56" width="92" height="42" rx="9" fill="#eef1ff" stroke="#9b6cff"/><text x="496" y="82" text-anchor="middle" font-size="12" fill="#1c2034">observation</text>
+            <rect x="569" y="56" width="92" height="42" rx="9" fill="#eef1ff" stroke="#9b6cff"/><text x="615" y="82" text-anchor="middle" font-size="12" fill="#1c2034">observation</text>
+            <rect x="688" y="56" width="92" height="42" rx="9" fill="#eef1ff" stroke="#9b6cff"/><text x="734" y="82" text-anchor="middle" font-size="12" fill="#1c2034">observation</text>
+            <line x1="496" y1="98" x2="590" y2="166" stroke="#9b6cff" stroke-width="2" marker-end="url(#diP)"/>
+            <line x1="615" y1="98" x2="615" y2="166" stroke="#9b6cff" stroke-width="2" marker-end="url(#diP)"/>
+            <line x1="734" y1="98" x2="640" y2="166" stroke="#9b6cff" stroke-width="2" marker-end="url(#diP)"/>
+            <rect x="525" y="170" width="180" height="50" rx="10" fill="#fef3e2" stroke="#f59e0b"/>
+            <text x="615" y="200" text-anchor="middle" font-size="13" fill="#1c2034">General rule / hypothesis</text>
+            <text x="615" y="252" text-anchor="middle" font-size="12" fill="#6b7194">specific → general</text>
+          </svg>
+          <figcaption>Deduction goes general → specific (certain). Induction goes specific → general (uncertain). (my own diagram)</figcaption>
+        </figure>
+        <figure>
+          <img src="data/export/DeInduction.svg" alt="Deduction versus induction (course figure)" />
+          <figcaption>The course's own figure for the same idea.</figcaption>
+        </figure>
+        <div class="callout analogy">
+          <span class="label">Analogy</span>
+          <b>Deduction</b> = a math proof: if the premises hold, the result is guaranteed. <b>Induction</b> =
+          noticing your bus has been late all week and concluding "this bus is always late" — probably true, but
+          not certain.
+        </div>
+        <div class="callout tip">
+          <span class="label">Why it matters later</span>
+          <b>Learning</b> is inductive (build a general model from data); <b>prediction</b> is deductive (apply the
+          model to a new case). Keep this pair in your head — it returns in the next concept.
+        </div>
+
+        <details class="recall">
+          <summary>Quick recall: which one is certain, and which generalizes from observations? <span class="hint-tag">try first</span></summary>
+          <div class="answer">Deduction is certain (general → specific). Induction generalizes from observations and is uncertain (specific → general).</div>
+        </details>
+
+        <div class="concept-foot">
+          <div class="confidence" data-concept="deduction">
+            <span class="clabel">How well do you know this?</span>
+            <button class="conf-btn" data-v="1">😕 Shaky</button>
+            <button class="conf-btn" data-v="2">🙂 OK</button>
+            <button class="conf-btn" data-v="3">😎 Solid</button>
+          </div>
+          <label class="se-label">✍️ Explain it in your own words (auto-saves):</label>
+          <textarea class="self-explain" data-concept="deduction" placeholder="Give your own example of deduction and of induction…"></textarea>
+        </div>
+      </div>
+
+      <!-- 1.4 -->
+      <div class="concept" id="c-reasoning">
+        <h2 data-concept-title="reasoning"><span class="idx">1.4</span> Reasoning · Learning · Prediction</h2>
+        <p>
+          <strong>Reasoning</strong> transforms existing knowledge into new knowledge or insight; a single step is
+          an <strong>inference</strong>. <strong>Learning</strong> improves performance through experience by
+          adjusting a model's parameters (inductive) — it <b>builds</b> the model and can be done <b>offline</b>.
+          <strong>Prediction</strong> applies an already-built model to new data (deductive) — it <b>applies</b>
+          the model and is usually <b>online</b>.
+        </p>
+        <figure class="diagram">
+          <svg viewBox="0 0 820 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Learning versus prediction pipeline">
+            <defs>
+              <marker id="lpA" markerWidth="10" markerHeight="8" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#8a90b2"/></marker>
+            </defs>
+            <text x="20" y="30" font-size="14" font-weight="700" fill="#6c8cff">TRAINING · learning</text>
+            <rect x="20"  y="46" width="160" height="52" rx="10" fill="#eef1ff" stroke="#6c8cff"/><text x="100" y="77"  text-anchor="middle" font-size="13" fill="#1c2034">Training data (x, y)</text>
+            <line x1="180" y1="72" x2="232" y2="72" stroke="#8a90b2" stroke-width="2" marker-end="url(#lpA)"/>
+            <rect x="236" y="46" width="180" height="52" rx="10" fill="#eef1ff" stroke="#6c8cff"/><text x="326" y="77"  text-anchor="middle" font-size="13" fill="#1c2034">Adjust model parameters</text>
+            <line x1="416" y1="72" x2="468" y2="72" stroke="#8a90b2" stroke-width="2" marker-end="url(#lpA)"/>
+            <rect x="472" y="46" width="150" height="52" rx="10" fill="#f1e9ff" stroke="#9b6cff"/><text x="547" y="77"  text-anchor="middle" font-size="13" fill="#1c2034">Model</text>
+            <text x="326" y="124" text-anchor="middle" font-size="12" fill="#6b7194">inductive · offline · builds the model</text>
+
+            <text x="20" y="178" font-size="14" font-weight="700" fill="#34d399">PREDICTION</text>
+            <rect x="20"  y="194" width="160" height="52" rx="10" fill="#eef1ff" stroke="#6c8cff"/><text x="100" y="225" text-anchor="middle" font-size="13" fill="#1c2034">New input x</text>
+            <line x1="180" y1="220" x2="252" y2="220" stroke="#8a90b2" stroke-width="2" marker-end="url(#lpA)"/>
+            <rect x="256" y="194" width="150" height="52" rx="10" fill="#f1e9ff" stroke="#9b6cff"/><text x="331" y="225" text-anchor="middle" font-size="13" fill="#1c2034">Model</text>
+            <line x1="406" y1="220" x2="468" y2="220" stroke="#8a90b2" stroke-width="2" marker-end="url(#lpA)"/>
+            <rect x="472" y="194" width="160" height="52" rx="10" fill="#e7faf2" stroke="#34d399"/><text x="552" y="225" text-anchor="middle" font-size="13" fill="#1c2034">Prediction y</text>
+            <text x="331" y="272" text-anchor="middle" font-size="12" fill="#6b7194">deductive · online · applies the model</text>
+          </svg>
+          <figcaption>Learning builds the model from labeled data; prediction applies it to new inputs. (my own diagram)</figcaption>
+        </figure>
+        <div class="callout analogy">
+          <span class="label">Analogy</span>
+          <b>Learning</b> = studying for an exam over weeks (building knowledge). <b>Prediction</b> = answering a
+          question in the exam on the spot (applying it).
+        </div>
+
+        <details class="recall">
+          <summary>Quick recall: which is inductive and which is deductive — learning or prediction? <span class="hint-tag">try first</span></summary>
+          <div class="answer">Learning is inductive (builds the model from data, offline OK). Prediction is deductive (applies the model to new data, usually online).</div>
+        </details>
+
+        <div class="concept-foot">
+          <div class="confidence" data-concept="reasoning">
+            <span class="clabel">How well do you know this?</span>
+            <button class="conf-btn" data-v="1">😕 Shaky</button>
+            <button class="conf-btn" data-v="2">🙂 OK</button>
+            <button class="conf-btn" data-v="3">😎 Solid</button>
+          </div>
+          <label class="se-label">✍️ Explain it in your own words (auto-saves):</label>
+          <textarea class="self-explain" data-concept="reasoning" placeholder="In one sentence: how do learning and prediction differ?"></textarea>
+        </div>
+      </div>
+
+      <!-- 1.5 -->
+      <div class="concept" id="c-planning">
+        <h2 data-concept-title="planning"><span class="idx">1.5</span> Planning · Control · Perception</h2>
+        <p>
+          <strong>Planning</strong> structures knowledge into <em>actionable sequences</em> toward a goal.
+          <strong>Control</strong> (feedback control) adapts actions in real time by comparing the current state to
+          a <em>reference/setpoint</em> and correcting via actuators. <strong>Perception</strong> takes
+          measurements from the world (via sensors) and maps them to updated knowledge or a direct action.
+          Together they form the loop an agent lives in:
+        </p>
+        <figure class="diagram">
+          <svg viewBox="0 0 820 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The agent perception-reasoning-control loop">
+            <defs>
+              <marker id="loopA" markerWidth="10" markerHeight="8" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#8a90b2"/></marker>
+            </defs>
+            <rect x="20"  y="64" width="140" height="64" rx="12" fill="#eceef6" stroke="#8a90b2"/><text x="90"  y="101" text-anchor="middle" font-size="13" fill="#1c2034">Environment</text>
+            <rect x="222" y="64" width="150" height="64" rx="12" fill="#eef1ff" stroke="#6c8cff"/><text x="297" y="95"  text-anchor="middle" font-size="13" fill="#1c2034">Perception</text><text x="297" y="113" text-anchor="middle" font-size="11" fill="#6b7194">(sensors)</text>
+            <rect x="434" y="64" width="170" height="64" rx="12" fill="#f1e9ff" stroke="#9b6cff"/><text x="519" y="95"  text-anchor="middle" font-size="13" fill="#1c2034">Reasoning + Planning</text><text x="519" y="113" text-anchor="middle" font-size="11" fill="#6b7194">(learn / predict / decide)</text>
+            <rect x="666" y="64" width="134" height="64" rx="12" fill="#e7faf2" stroke="#34d399"/><text x="733" y="95"  text-anchor="middle" font-size="13" fill="#1c2034">Control</text><text x="733" y="113" text-anchor="middle" font-size="11" fill="#6b7194">(actuators)</text>
+            <!-- forward arrows -->
+            <line x1="160" y1="96" x2="218" y2="96" stroke="#8a90b2" stroke-width="2" marker-end="url(#loopA)"/><text x="189" y="86" text-anchor="middle" font-size="10" fill="#6b7194">sense</text>
+            <line x1="372" y1="96" x2="430" y2="96" stroke="#8a90b2" stroke-width="2" marker-end="url(#loopA)"/>
+            <line x1="604" y1="96" x2="662" y2="96" stroke="#8a90b2" stroke-width="2" marker-end="url(#loopA)"/><text x="633" y="86" text-anchor="middle" font-size="10" fill="#6b7194">act</text>
+            <!-- feedback -->
+            <path d="M733,128 L733,206 L90,206 L90,128" fill="none" stroke="#8a90b2" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#loopA)"/>
+            <text x="411" y="226" text-anchor="middle" font-size="12" fill="#6b7194">the world changes → perceive again (feedback loop)</text>
+          </svg>
+          <figcaption>Perception → Reasoning/Planning → Control → the world changes → perceive again. (my own diagram)</figcaption>
+        </figure>
+        <div class="callout analogy">
+          <span class="label">Analogy</span>
+          A thermostat: it senses the temperature (<b>perception</b>), compares it to your target
+          (<b>reasoning</b>), switches the heater on/off (<b>control</b>), the room warms up
+          (<b>the world changes</b>), and it senses again.
+        </div>
+
+        <details class="recall">
+          <summary>Quick recall: which block <i>senses</i>, which <i>decides the steps</i>, which <i>corrects in real time</i>? <span class="hint-tag">try first</span></summary>
+          <div class="answer">Perception senses; Planning decides the sequence of steps toward a goal; Control corrects actions in real time against a setpoint.</div>
+        </details>
+
+        <div class="concept-foot">
+          <div class="confidence" data-concept="planning">
+            <span class="clabel">How well do you know this?</span>
+            <button class="conf-btn" data-v="1">😕 Shaky</button>
+            <button class="conf-btn" data-v="2">🙂 OK</button>
+            <button class="conf-btn" data-v="3">😎 Solid</button>
+          </div>
+          <label class="se-label">✍️ Explain it in your own words (auto-saves):</label>
+          <textarea class="self-explain" data-concept="planning" placeholder="Describe the agent loop using a real device of your choice…"></textarea>
+        </div>
+      </div>
+
+      <!-- 1.6 -->
+      <div class="concept" id="c-foundations">
+        <h2 data-concept-title="foundations"><span class="idx">1.6</span> The three foundations of AI</h2>
+        <p>
+          AI stands on <strong>three science pillars</strong>: <b>mathematics</b>, <b>computer science</b>, and the
+          <b>application domain</b> (engineering, medicine, physics…). You need the domain to understand the goal,
+          math (especially <em>optimization</em>) to derive an algorithm, and programming to run it. AI lives where
+          all three overlap:
+        </p>
+        <figure class="diagram">
+          <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The three foundations of AI as overlapping circles">
+            <circle cx="235" cy="150" r="120" fill="#6c8cff" fill-opacity="0.22" stroke="#6c8cff"/>
+            <circle cx="405" cy="150" r="120" fill="#9b6cff" fill-opacity="0.22" stroke="#9b6cff"/>
+            <circle cx="320" cy="250" r="120" fill="#34d399" fill-opacity="0.20" stroke="#34d399"/>
+            <text x="150" y="120" text-anchor="middle" font-size="15" font-weight="700" fill="#1c2034">Mathematics</text>
+            <text x="492" y="120" text-anchor="middle" font-size="15" font-weight="700" fill="#1c2034">Computer Science</text>
+            <text x="320" y="345" text-anchor="middle" font-size="15" font-weight="700" fill="#1c2034">Application domain</text>
+            <text x="320" y="198" text-anchor="middle" font-size="26" font-weight="800" fill="#1c2034">AI</text>
+          </svg>
+          <figcaption>AI = math ∩ computer science ∩ the application domain. (my own diagram)</figcaption>
+        </figure>
+        <figure>
+          <img src="data/export/AI_Artifacts.svg" alt="AI as a problem solver: domain, math, programming" />
+          <figcaption>The course's view: domain context → math/optimization → a program (Python).</figcaption>
+        </figure>
+
+        <details class="recall">
+          <summary>Quick recall: name the three pillars of AI. <span class="hint-tag">try first</span></summary>
+          <div class="answer">Mathematics, Computer Science, and the Application domain.</div>
+        </details>
+
+        <div class="concept-foot">
+          <div class="confidence" data-concept="foundations">
+            <span class="clabel">How well do you know this?</span>
+            <button class="conf-btn" data-v="1">😕 Shaky</button>
+            <button class="conf-btn" data-v="2">🙂 OK</button>
+            <button class="conf-btn" data-v="3">😎 Solid</button>
+          </div>
+          <label class="se-label">✍️ Explain it in your own words (auto-saves):</label>
+          <textarea class="self-explain" data-concept="foundations" placeholder="Why does AI need all three pillars, not just programming?"></textarea>
+        </div>
+      </div>
+
+      <!-- 1.7 -->
+      <div class="concept" id="c-streams">
+        <h2 data-concept-title="streams"><span class="idx">1.7</span> The three streams of AI</h2>
+        <p>Three historical "streams", each dominant in an era — and each a part of this course:</p>
+        <figure class="diagram">
+          <svg viewBox="0 0 820 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Timeline of the three AI streams">
+            <!-- axis -->
+            <line x1="60" y1="200" x2="788" y2="200" stroke="#8a90b2" stroke-width="1.5"/>
+            <g font-size="12" fill="#6b7194" text-anchor="middle">
+              <line x1="80"  y1="196" x2="80"  y2="204" stroke="#8a90b2"/><text x="80"  y="222">1950</text>
+              <line x1="360" y1="196" x2="360" y2="204" stroke="#8a90b2"/><text x="360" y="222">1980</text>
+              <line x1="640" y1="196" x2="640" y2="204" stroke="#8a90b2"/><text x="640" y="222">2010</text>
+              <line x1="780" y1="196" x2="780" y2="204" stroke="#8a90b2"/><text x="780" y="222">today</text>
+            </g>
+            <!-- bars (eras overlap, which is realistic) -->
+            <rect x="80"  y="44"  width="326" height="34" rx="8" fill="#6c8cff"/><text x="92"  y="66"  font-size="13" font-weight="700" fill="#ffffff">Symbolic AI</text>
+            <text x="92" y="96" font-size="11" fill="#6b7194">logic rules, expert systems, planning</text>
+            <rect x="360" y="104" width="298" height="34" rx="8" fill="#9b6cff"/><text x="372" y="126" font-size="13" font-weight="700" fill="#ffffff">Statistical AI</text>
+            <text x="372" y="156" font-size="11" fill="#6b7194">regression, classification, probabilities</text>
+            <rect x="640" y="156" width="148" height="34" rx="8" fill="#34d399"/><text x="652" y="178" font-size="13" font-weight="700" fill="#0b3b2a">Neural AI</text>
+          </svg>
+          <figcaption>Eras of the three AI streams (they overlap — older streams never fully disappear). (my own diagram)</figcaption>
+        </figure>
+        <table class="tbl">
+          <thead><tr><th>Stream</th><th>Knowledge from…</th><th>Strength</th><th>Weakness</th></tr></thead>
+          <tbody>
+            <tr><td><b>Symbolic</b></td><td>Logic rules + expert knowledge</td><td>Explainable, deterministic</td><td>Fails on messy perception; rule explosion</td></tr>
+            <tr><td><b>Statistical</b></td><td>Data-driven weights &amp; probabilities</td><td>Interpretable uncertainty on modest data</td><td>Struggles with very high-dimensional data</td></tr>
+            <tr><td><b>Neural</b></td><td>Weights in layered networks</td><td>Great on images/text (high-dim)</td><td>Needs massive data/compute; "black box"</td></tr>
+          </tbody>
+        </table>
+        <div class="callout analogy">
+          <span class="label">Analogy</span>
+          <b>Symbolic</b> = a strict recipe book (follow the rules). <b>Statistical</b> = a weather forecast
+          (probabilities learned from data). <b>Neural</b> = a toddler learning faces from millions of examples.
+        </div>
+
+        <details class="recall">
+          <summary>Quick recall: which stream is most explainable? Which needs the most data/compute? <span class="hint-tag">try first</span></summary>
+          <div class="answer">Symbolic AI is the most explainable. Neural AI needs the most data and compute (and is the least interpretable).</div>
+        </details>
+
+        <div class="concept-foot">
+          <div class="confidence" data-concept="streams">
+            <span class="clabel">How well do you know this?</span>
+            <button class="conf-btn" data-v="1">😕 Shaky</button>
+            <button class="conf-btn" data-v="2">🙂 OK</button>
+            <button class="conf-btn" data-v="3">😎 Solid</button>
+          </div>
+          <label class="se-label">✍️ Explain it in your own words (auto-saves):</label>
+          <textarea class="self-explain" data-concept="streams" placeholder="Match each stream to one real product you know…"></textarea>
+        </div>
+      </div>
+
+      <!-- 1.8 -->
+      <div class="concept" id="c-models">
+        <h2 data-concept-title="models"><span class="idx">1.8</span> Models of knowledge</h2>
+        <p>
+          A rational agent reasons using models, which are either <b>data-driven</b> (e.g. a regression trend line)
+          or <b>theory-driven</b> (e.g. a graph \(G=(V,E)\), a logic rule \(\neg(A \lor B)\), or a physics law like
+          Ohm's law \(U = R \cdot I\)).
+        </p>
+        <figure>
+          <img src="data/export/ModelTypes.svg" alt="Types of models: data-driven and theory-driven" />
+          <figcaption>Two families of models the agent can use.</figcaption>
+        </figure>
+
+        <details class="recall">
+          <summary>Quick recall: give one data-driven and one theory-driven model. <span class="hint-tag">try first</span></summary>
+          <div class="answer">Data-driven: a regression trend line (or temperature interpolation). Theory-driven: a graph, a logic rule, or a physics law like \(U = R\cdot I\).</div>
+        </details>
+
+        <div class="concept-foot">
+          <div class="confidence" data-concept="models">
+            <span class="clabel">How well do you know this?</span>
+            <button class="conf-btn" data-v="1">😕 Shaky</button>
+            <button class="conf-btn" data-v="2">🙂 OK</button>
+            <button class="conf-btn" data-v="3">😎 Solid</button>
+          </div>
+          <label class="se-label">✍️ Explain it in your own words (auto-saves):</label>
+          <textarea class="self-explain" data-concept="models" placeholder="What's the difference between a data-driven and a theory-driven model?"></textarea>
+        </div>
+      </div>
+
+      <!-- 1.9 -->
+      <div class="concept" id="c-concerns">
+        <h2 data-concept-title="concerns"><span class="idx">1.9</span> Non-technical concerns</h2>
+        <p>
+          AI can't be separated from its human impact. Four concerns tied to technical AI:
+          <b>legal</b> (privacy, copyright), <b>ethical</b> (fairness, human rights), <b>political</b>
+          (informing vs manipulating society), and <b>environmental</b> (huge energy use of computation).
+        </p>
+        <div class="callout">
+          <span class="label">The key line</span>
+          These are <b>not "baked in" by default</b> — "unless someone (we!) makes sure it is." Developers carry
+          high responsibility for the whole ecosystem, not just "their model."
+        </div>
+        <div class="callout analogy">
+          <span class="label">Analogy</span>
+          Like building a factory: it won't be clean, safe, or fair on its own — someone has to design those in.
+          An AI system is the same.
+        </div>
+
+        <details class="recall">
+          <summary>Quick recall: name the four concerns. Are they automatic? <span class="hint-tag">try first</span></summary>
+          <div class="answer">Legal, ethical, political, environmental. No — they are not automatic; they must be deliberately designed in.</div>
+        </details>
+
+        <div class="concept-foot">
+          <div class="confidence" data-concept="concerns">
+            <span class="clabel">How well do you know this?</span>
+            <button class="conf-btn" data-v="1">😕 Shaky</button>
+            <button class="conf-btn" data-v="2">🙂 OK</button>
+            <button class="conf-btn" data-v="3">😎 Solid</button>
+          </div>
+          <label class="se-label">✍️ Explain it in your own words (auto-saves):</label>
+          <textarea class="self-explain" data-concept="concerns" placeholder="Why is 'it's not baked-in unless we make it' the key idea?"></textarea>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ===================== WATCH ===================== -->
+    <section id="watch">
+      <h2 class="section-title">Watch (optional, but worth it)</h2>
+      <p class="section-sub">A motivating preview of where this course leads, plus solid overviews of the ideas above.</p>
+      <div class="video-grid">
+        <div>
+          <div class="video-embed">
+            <iframe src="https://www.youtube.com/embed/aircAruvnKk"
+              title="3Blue1Brown — But what is a neural network?"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen></iframe>
+          </div>
+          <p style="color:var(--muted); font-size:13px; margin-top:6px;">
+            3Blue1Brown — "But what is a neural network?" A preview of Chapter 7. You don't need to understand it
+            yet; watch it to see the destination.
+          </p>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <a class="video-link" href="https://www.youtube.com/results?search_query=what+is+artificial+intelligence+crash+course" target="_blank" rel="noopener">
+            <span class="play">▶</span>
+            <span><b>What is AI? — overview</b><span>YouTube search · CrashCourse AI #1</span></span>
+          </a>
+          <a class="video-link" href="https://www.youtube.com/results?search_query=deductive+vs+inductive+reasoning+explained" target="_blank" rel="noopener">
+            <span class="play">▶</span>
+            <span><b>Deduction vs Induction</b><span>YouTube search · short explainer</span></span>
+          </a>
+          <a class="video-link" href="https://www.youtube.com/results?search_query=symbolic+ai+vs+machine+learning+vs+deep+learning" target="_blank" rel="noopener">
+            <span class="play">▶</span>
+            <span><b>Symbolic vs Statistical vs Neural AI</b><span>YouTube search · history of AI</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== REVIEW + TEST ===================== -->
+    <section id="test">
+      <div class="review-box">
+        <h4>📌 Review before the test</h4>
+        <p style="margin:0; color:var(--ink-soft); font-size:14px;">Concepts you rated “😕 Shaky” show up here — clear these first.</p>
+        <div id="review-list" style="margin-top:8px;"><span class="empty">Rate your confidence on the concepts above and anything shaky will appear here.</span></div>
+      </div>
+
+      <h2 class="section-title">Chapter 1 Test — 30 questions</h2>
+      <p class="section-sub">
+        Mix of true/false, multiple choice, and type-the-answer. Hit <b>Submit &amp; Grade</b> for instant marking
+        + explanations. You need <b>24/30 (80%)</b> to pass. Your score saves automatically.
+      </p>
+      <div id="quiz" class="quiz-wrap"></div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="container">
+      <a href="index.html">← Back to the study plan</a>
+    </div>
+  </footer>
+
+  <script src="assets/learn.js"></script>
+  <script src="assets/quiz.js"></script>
+  <script>
+    const QUIZ = [
+      { type:'tf', q:'There is one single, universally agreed scientific definition of "intelligence".', answer:false,
+        explain:'The lecture stresses there is no unique definition — it depends on context and domain.' },
+      { type:'mcq', q:'Who is associated with the theory of multiple intelligences?',
+        options:['Alan Turing','Howard Gardner','Geoffrey Hinton','Russell &amp; Norvig'], answer:1,
+        explain:'Howard Gardner proposed multiple intelligences (linguistic, logical-mathematical, spatial, …).' },
+      { type:'text', q:'The building block that draws a CERTAIN conclusion from general premises (application of facts) is called ____.',
+        accept:['deduction','deductive'], hint:'one word', explain:'Deduction = general → specific, conclusion is certain.' },
+      { type:'text', q:'The building block that draws GENERAL, uncertain conclusions from specific observations is called ____.',
+        accept:['induction','inductive'], hint:'one word', explain:'Induction = specific → general, conclusion is uncertain.' },
+      { type:'mcq', q:'Deduction is primarily based on…',
+        options:['Generalization from observations','The application of facts','Random sampling','Curve fitting'], answer:1,
+        explain:'Deduction applies known facts/rules to reach a certain conclusion.' },
+      { type:'tf', q:'Induction produces conclusions that are always certain.', answer:false,
+        explain:'Inductive conclusions involve uncertainty (they can be wrong).' },
+      { type:'text', q:'A single step of reasoning (one conclusion) is called an ____.',
+        accept:['inference'], hint:'one word', explain:'An inference is one reasoning step; reasoning chains inferences together.' },
+      { type:'text', q:'The process that BUILDS a model from data (improving through experience) is called ____.',
+        accept:['learning'], hint:'one word', explain:'Learning is inductive and builds the model; it can be done offline.' },
+      { type:'mcq', q:'Prediction is best described as…',
+        options:['Building a model from data (inductive)','Applying a pre-generalized model to new data (deductive)','A type of perception','A search algorithm'], answer:1,
+        explain:'Prediction applies an already-built model to a new input — it is deductive and usually online.' },
+      { type:'tf', q:'Learning is typically inductive, while prediction is typically deductive.', answer:true,
+        explain:'Correct — learning generalizes from data; prediction applies that generalization.' },
+      { type:'tf', q:'Learning can be done offline, whereas prediction is typically applied online.', answer:true,
+        explain:'Yes: learning builds the model (offline OK); prediction runs on new inputs (online).' },
+      { type:'mcq', q:'In this course, a "model" is…',
+        options:['A complete, always-valid description of the world','An abstraction of part of the world, valid only under specific conditions','The raw training data','A piece of hardware'], answer:1,
+        explain:'A model abstracts one aspect of reality and is valid only under certain conditions.' },
+      { type:'text', q:'The building block that structures knowledge into actionable sequences toward a goal is called ____.',
+        accept:['planning'], hint:'one word', explain:'Planning produces ordered, actionable steps toward a goal (Chapter 4).' },
+      { type:'mcq', q:'Feedback control adjusts actions by comparing the current state to a…',
+        options:['Reference / setpoint','Random target','Training label','Heuristic estimate'], answer:0,
+        explain:'Control compares the current output to a reference (setpoint) and corrects via actuators.' },
+      { type:'mcq', q:'Perception maps ____ to updated knowledge or a control action.',
+        options:['Network weights','Measurements / inputs from the world','Graph nodes','Loss gradients'], answer:1,
+        explain:'Perception turns sensor measurements into knowledge or a direct action.' },
+      { type:'text', q:'Which building block needs sensors to generate input signals from the world? (one word)',
+        accept:['perception'], hint:'one word', explain:'Perception relies on sensors to bring the world into the agent.' },
+      { type:'mcq', q:'The three foundational pillars of AI are…',
+        options:['Physics, chemistry, biology','Mathematics, computer science, and the application domain','Statistics, logic, and ethics','Hardware, software, networking'], answer:1,
+        explain:'Math + computer science + the application domain.' },
+      { type:'mcq', q:'Which AI stream dominated the 1950s–1980s?',
+        options:['Neural AI','Statistical AI','Symbolic AI','Quantum AI'], answer:2,
+        explain:'Symbolic AI (logic rules, expert systems) dominated that era.' },
+      { type:'mcq', q:'Which AI stream dominated roughly the 1980s–2010s?',
+        options:['Symbolic AI','Statistical (classical) AI','Neural AI','None'], answer:1,
+        explain:'Classical statistical AI (regression, classification) dominated this period.' },
+      { type:'mcq', q:'Which AI stream dominates from the 2010s to today?',
+        options:['Symbolic AI','Statistical AI','Neural AI','Rule-based AI'], answer:2,
+        explain:'Neural AI (deep learning) — fueled by GPUs and big data.' },
+      { type:'tf', q:'Symbolic AI is generally more explainable than neural AI.', answer:true,
+        explain:'Symbolic AI uses explicit logic rules; neural AI is more of a "black box".' },
+      { type:'mcq', q:'A key weakness of neural AI is that it…',
+        options:['Cannot process images','Needs massive data/compute and behaves like a black box','Only works on small datasets','Cannot be programmed in Python'], answer:1,
+        explain:'Neural AI demands large data/compute and has poor interpretability.' },
+      { type:'mcq', q:'Classical statistical AI struggles most with…',
+        options:['Very high-dimensional data','Explaining its uncertainty','Small datasets','Simple linear problems'], answer:0,
+        explain:'It handles modest data well but struggles as dimensionality gets very high.' },
+      { type:'text', q:'CNNs, RNNs and GANs are examples of which AI stream? (one word)',
+        accept:['neural'], hint:'one word', explain:'These are all neural-network architectures → neural AI.' },
+      { type:'mcq', q:'"AI as a problem-solver" in this course combines which three things?',
+        options:['Luck, money, hardware','Domain context, math (optimization), and programming','Sensors, actuators, motors','Data, ethics, law'], answer:1,
+        explain:'Domain context for the goal, math/optimization for the algorithm, programming to deploy it.' },
+      { type:'tf', q:'The main mathematical tool used in this course to derive AI algorithms is optimization.', answer:true,
+        explain:'Optimization is the recurring math engine (search, gradient descent, training).' },
+      { type:'mcq', q:'Which of these is NOT listed as a non-technical concern of AI?',
+        options:['Ethical','Legal','Aerodynamic','Environmental'], answer:2,
+        explain:'The four concerns are legal, ethical, political, and environmental — not aerodynamic.' },
+      { type:'tf', q:'The course claims ethical behavior is automatically "baked into" AI systems by default.', answer:false,
+        explain:'The opposite — "it is not baked-in, unless someone (we!) makes sure it is."' },
+      { type:'mcq', q:'AI detecting tumors on X-rays (medicine) is given as an example of which technique?',
+        options:['CSP backtracking','CNNs','Breadth-first search','Linear regression'], answer:1,
+        explain:'Diagnostic imaging is cited as a CNN (neural) application.' },
+      { type:'text', q:'The building block that transforms existing knowledge into new knowledge or insight is called ____.',
+        accept:['reasoning'], hint:'one word', explain:'Reasoning transforms knowledge into new knowledge; one step is an inference.' }
+    ];
+    renderQuiz(QUIZ, 'chapter1');
+  </script>
+</body>
+</html>

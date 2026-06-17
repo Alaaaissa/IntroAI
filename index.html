@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IntroAI — Interactive Study Plan</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <div class="brand">Intro<span class="dot">AI</span> · Study Plan</div>
+      <nav class="topnav">
+        <a href="#method">Method</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#progress">Progress</a>
+      </nav>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="container">
+      <span class="pill">Course: Introduction to AI · TH Rosenheim</span>
+      <h1>Your interactive path from zero to building AI from scratch</h1>
+      <p>
+        One concept at a time. Every chapter has plain-language explanations, the course's own
+        diagrams, hand-picked videos for the math, and a <strong>30-question graded test</strong>
+        you must pass at <strong>80%</strong> before moving on. Scores are saved in your browser.
+      </p>
+    </div>
+  </header>
+
+  <!-- ============ METHOD ============ -->
+  <section id="method">
+    <div class="container">
+      <h2 class="section-title">How to study this (read once)</h2>
+      <p class="section-sub">The plan is built around three rules that actually make things stick.</p>
+      <div class="grid cols-3">
+        <div class="mini">
+          <h4>1 · Active recall</h4>
+          <p>Don't re-read. After each concept, look away and say it back. The 30-question test is the recall — treat it as the goal, not an afterthought.</p>
+        </div>
+        <div class="mini">
+          <h4>2 · Spaced repetition</h4>
+          <p>The math compounds. Re-take an earlier chapter's test before starting a hard one. 30 min of recall beats 3 hours of re-reading.</p>
+        </div>
+        <div class="mini">
+          <h4>3 · Build to prove it</h4>
+          <p>Each chapter ends in a real mini-project. If you can start it without re-reading, you understood it. If not, go back.</p>
+        </div>
+      </div>
+
+      <div class="grid cols-4" style="margin-top:16px;">
+        <div class="mini"><div class="big">7</div><p>chapters in this repo (8–9 come later)</p></div>
+        <div class="mini"><div class="big">≈30–40h</div><p>focused hours at your pace (Python known)</p></div>
+        <div class="mini"><div class="big">80%</div><p>pass mark per chapter test (24/30)</p></div>
+        <div class="mini"><div class="big">50 min</div><p>ideal study block, then break</p></div>
+      </div>
+
+      <div class="callout tip" style="margin-top:18px;">
+        <span class="label">What "1 hour" means</span>
+        One hour of <b>active</b> work — re-deriving, doing, recalling. Passive re-reading and copy-pasting
+        working code count as zero. Two solid 50-minute blocks a day is real progress.
+      </div>
+
+      <div class="callout analogy" style="margin-top:12px;">
+        <span class="label">Built into every chapter page</span>
+        🧠 <b>Recall cards</b> (answer before revealing) · ✍️ <b>self-explanation boxes</b> that auto-save ·
+        😕🙂😎 <b>confidence ratings</b> that build a "review before the test" list · a live progress bar ·
+        custom diagrams + the course's own figures. These are the evidence-based techniques (retrieval practice,
+        dual coding, metacognition) baked right in.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TIMELINE ============ -->
+  <section id="timeline">
+    <div class="container">
+      <h2 class="section-title">The order &amp; why it matters</h2>
+      <p class="section-sub">Chapters 1–4 are fast (mostly logic + memorizing). Chapters 5–7 are ~80% of your time — that's where the math lives, and it stacks.</p>
+      <div class="card">
+        <table class="tbl">
+          <thead><tr><th>Phase</th><th>Chapters</th><th>What you're really doing</th><th>Math load</th></tr></thead>
+          <tbody>
+            <tr><td><b>Foundations</b></td><td>1 · 2 · 3</td><td>Vocabulary, Python refresh, modelling problems as agents</td><td>Light</td></tr>
+            <tr><td><b>Discrete AI</b></td><td>4</td><td>Search &amp; constraint problems as graphs/trees</td><td>Low (logic, Big-O)</td></tr>
+            <tr><td><b>The engine</b></td><td>5</td><td>Linear algebra + gradients + gradient descent</td><td><b>Heavy — the foundation</b></td></tr>
+            <tr><td><b>Learning</b></td><td>6</td><td>Regression &amp; classification (reuses Ch.5 gradients)</td><td>Heavy</td></tr>
+            <tr><td><b>Neural</b></td><td>7</td><td>Build &amp; train a neural net from scratch (reuses Ch.5–6)</td><td>Heaviest — backprop</td></tr>
+          </tbody>
+        </table>
+        <p style="color:var(--ink-soft); margin:6px 0 0;">
+          <b>Key dependency:</b> the gradient descent you learn in Chapter 5 <i>is</i> the training engine for Chapters 6 and 7.
+          Chapter 7's neural net contains everything before it. Don't rush Chapter 5.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ROADMAP ============ -->
+  <section id="roadmap">
+    <div class="container">
+      <h2 class="section-title">The complete roadmap</h2>
+      <p class="section-sub">Every concept you'll learn, and the real project that proves you understood the chapter.</p>
+
+      <div class="chapters">
+
+        <!-- CH1 -->
+        <div class="chapter-card">
+          <div class="chapter-num">1</div>
+          <div class="chapter-body">
+            <h3>Overview of AI</h3>
+            <p class="goal">The vocabulary &amp; mental model: what intelligence/AI is, and how to classify any AI problem.</p>
+            <ul class="concept-list">
+              <li>What is intelligence</li><li>Knowledge &amp; Model</li><li>Deduction vs Induction</li>
+              <li>Reasoning</li><li>Learning vs Prediction</li><li>Planning &amp; Control</li><li>Perception</li>
+              <li>3 foundations of AI</li><li>Symbolic / Statistical / Neural</li><li>Non-technical concerns</li>
+            </ul>
+            <div class="project"><strong>Project:</strong> Teardown of a real product (Spotify / Google Maps / fraud alerts) — classify its AI stream, PEAS, and data needs.</div>
+          </div>
+          <div class="chapter-side">
+            <span class="status ready">Ready</span>
+            <span class="score-badge" data-score="chapter1">—</span>
+            <a class="btn btn-primary btn-block" href="chapter1.html">Start →</a>
+          </div>
+        </div>
+
+        <!-- CH2 -->
+        <div class="chapter-card">
+          <div class="chapter-num">2</div>
+          <div class="chapter-body">
+            <h3>Introduction to Python</h3>
+            <p class="goal">Solidify the language you'll build everything in: types, control flow, functions, classes, modules.</p>
+            <ul class="concept-list">
+              <li>Python vs C/Java</li><li>Dynamic typing</li><li>Containers (list/tuple/set/dict)</li>
+              <li>Control flow</li><li>Pass by object reference</li><li>Functions as values</li>
+              <li>Classes &amp; objects</li><li>Modules</li>
+            </ul>
+            <div class="project"><strong>Project:</strong> A small CLI tool you'd actually use (expense tracker / file organizer) — classes + functions + file I/O.</div>
+          </div>
+          <div class="chapter-side">
+            <span class="status soon">Coming next</span>
+            <span class="score-badge" data-score="chapter2">—</span>
+            <span class="btn btn-ghost btn-block" style="opacity:.5; cursor:default;">Soon</span>
+          </div>
+        </div>
+
+        <!-- CH3 -->
+        <div class="chapter-card">
+          <div class="chapter-num">3</div>
+          <div class="chapter-body">
+            <h3>Rational Agents</h3>
+            <p class="goal">Model any AI task with one framework: agent ↔ environment via sensors &amp; actuators.</p>
+            <ul class="concept-list">
+              <li>Agent &amp; environment</li><li>Agent function</li><li>PEAS</li><li>Environment properties</li>
+              <li>Simple reflex agent</li><li>Knowledge-based agent</li><li>Models of knowledge</li>
+            </ul>
+            <div class="project"><strong>Project:</strong> A smart-thermostat / auto-bidder agent that perceives a value and acts rationally toward a goal, scored by performance.</div>
+          </div>
+          <div class="chapter-side">
+            <span class="status soon">Planned</span>
+            <span class="score-badge" data-score="chapter3">—</span>
+            <span class="btn btn-ghost btn-block" style="opacity:.5; cursor:default;">Soon</span>
+          </div>
+        </div>
+
+        <!-- CH4 -->
+        <div class="chapter-card">
+          <div class="chapter-num">4</div>
+          <div class="chapter-body">
+            <h3>Search Problems (discrete optimization)</h3>
+            <p class="goal">Turn maps &amp; assignment puzzles into graphs/trees and solve them systematically.</p>
+            <ul class="concept-list">
+              <li>State-space graph</li><li>Adjacency list</li><li>BFS (queue)</li><li>DFS (stack)</li>
+              <li>Path reconstruction</li><li>Uniform Cost Search</li><li>Priority queue / heap</li>
+              <li>CSP</li><li>Backtracking</li><li>Heuristics (A*)</li>
+            </ul>
+            <div class="project"><strong>Project:</strong> A real route finder (shortest path on a city grid with UCS) + a clash-free timetable/shift scheduler (CSP).</div>
+          </div>
+          <div class="chapter-side">
+            <span class="status soon">Planned</span>
+            <span class="score-badge" data-score="chapter4">—</span>
+            <span class="btn btn-ghost btn-block" style="opacity:.5; cursor:default;">Soon</span>
+          </div>
+        </div>
+
+        <!-- CH5 -->
+        <div class="chapter-card">
+          <div class="chapter-num">5</div>
+          <div class="chapter-body">
+            <h3>Optimization &amp; Scientific Computing</h3>
+            <p class="goal">The math engine of the whole course: vectors, matrices, gradients, gradient descent.</p>
+            <ul class="concept-list">
+              <li>Optimization problem</li><li>Solution space</li><li>Vectors &amp; vector spaces</li>
+              <li>Matrix–vector mult.</li><li>Inner / element-wise product</li><li>NumPy tensors</li>
+              <li>Vectorization</li><li>Plotting (matplotlib)</li><li>Gradient</li><li>Gradient descent &amp; learning rate</li>
+            </ul>
+            <div class="project"><strong>Project:</strong> A diet/budget optimizer — minimize cost under constraints with your own gradient descent, visualized on a contour plot.</div>
+          </div>
+          <div class="chapter-side">
+            <span class="status soon">Planned</span>
+            <span class="score-badge" data-score="chapter5">—</span>
+            <span class="btn btn-ghost btn-block" style="opacity:.5; cursor:default;">Soon</span>
+          </div>
+        </div>
+
+        <!-- CH6 -->
+        <div class="chapter-card">
+          <div class="chapter-num">6</div>
+          <div class="chapter-body">
+            <h3>Machine Learning: Regression &amp; Classification</h3>
+            <p class="goal">Make a computer learn from data — train models with the gradient descent from Ch.5.</p>
+            <ul class="concept-list">
+              <li>Supervised / Unsupervised / RL</li><li>Features &amp; labels</li><li>Hypothesis class</li>
+              <li>Linear regression</li><li>Squared-error loss</li><li>Closed-form vs gradient descent</li>
+              <li>Linear classification</li><li>Score &amp; sign</li><li>Hinge loss (SVM)</li>
+              <li>Logistic loss / sigmoid</li><li>Regularization &amp; normalization</li><li>SGD</li>
+            </ul>
+            <div class="project"><strong>Project:</strong> A used-car price predictor (regression) + a spam / pass-fail classifier (classification) on real CSV data — gradient descent you wrote.</div>
+          </div>
+          <div class="chapter-side">
+            <span class="status soon">Planned</span>
+            <span class="score-badge" data-score="chapter6">—</span>
+            <span class="btn btn-ghost btn-block" style="opacity:.5; cursor:default;">Soon</span>
+          </div>
+        </div>
+
+        <!-- CH7 -->
+        <div class="chapter-card">
+          <div class="chapter-num">7</div>
+          <div class="chapter-body">
+            <h3>Neural Networks</h3>
+            <p class="goal">The finale: build &amp; train a multi-layer neural network from scratch in NumPy.</p>
+            <ul class="concept-list">
+              <li>Perceptron</li><li>Activation functions (ReLU/sigmoid/linear)</li><li>MLP layers</li>
+              <li>Forward pass (matrix form)</li><li>Universal approximation</li><li>Loss for NN</li>
+              <li>Chain rule</li><li>Backpropagation</li><li>Weight/bias gradients</li>
+              <li>Training loop</li><li>Initialization &amp; dying ReLU</li>
+            </ul>
+            <div class="project"><strong>Project:</strong> A from-scratch MLP that learns a nonlinear real-world mapping — recognize digits you draw, or fit messy sensor data a line can't.</div>
+          </div>
+          <div class="chapter-side">
+            <span class="status soon">Planned</span>
+            <span class="score-badge" data-score="chapter7">—</span>
+            <span class="btn btn-ghost btn-block" style="opacity:.5; cursor:default;">Soon</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROGRESS ============ -->
+  <section id="progress">
+    <div class="container">
+      <h2 class="section-title">Your progress</h2>
+      <p class="section-sub">Pulled from your saved test scores in this browser. Pass = 80%.</p>
+      <div class="card">
+        <div id="progress-grid" class="grid cols-4"></div>
+        <div style="margin-top:14px;">
+          <button class="btn btn-ghost" id="reset-progress">Reset all progress</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      Built for the IntroAI course (TH Rosenheim). Diagrams are the course's own figures from
+      <code>data/export/</code>. Open chapter pages in a browser; quiz scores save locally.
+    </div>
+  </footer>
+
+  <script>
+    // Populate per-chapter score badges + the progress grid from localStorage.
+    var CHAPTERS = [
+      ['chapter1', 'Overview of AI'],
+      ['chapter2', 'Python'],
+      ['chapter3', 'Rational Agents'],
+      ['chapter4', 'Search'],
+      ['chapter5', 'Optimization'],
+      ['chapter6', 'Machine Learning'],
+      ['chapter7', 'Neural Networks']
+    ];
+
+    function read(id) {
+      try { return JSON.parse(localStorage.getItem('introai_' + id)); } catch (e) { return null; }
+    }
+
+    // inline badges in the roadmap
+    document.querySelectorAll('[data-score]').forEach(function (node) {
+      var s = read(node.getAttribute('data-score'));
+      if (s) {
+        var pct = Math.round(s.correct / s.total * 100);
+        node.textContent = s.correct + '/' + s.total + ' (' + pct + '%)';
+        node.style.color = pct >= 80 ? 'var(--good)' : 'var(--warn)';
+      }
+    });
+
+    // progress grid
+    var grid = document.getElementById('progress-grid');
+    CHAPTERS.forEach(function (c, i) {
+      var s = read(c[0]);
+      var cell = document.createElement('div');
+      cell.className = 'mini';
+      var body;
+      if (s) {
+        var pct = Math.round(s.correct / s.total * 100);
+        body = '<div class="big" style="color:' + (pct >= 80 ? 'var(--good)' : 'var(--warn)') + '">' + pct + '%</div>'
+             + '<p>' + (i + 1) + ' · ' + c[1] + ' — ' + s.correct + '/' + s.total + (pct >= 80 ? ' ✅' : '') + '</p>';
+      } else {
+        body = '<div class="big" style="color:var(--muted)">—</div><p>' + (i + 1) + ' · ' + c[1] + ' — not attempted</p>';
+      }
+      cell.innerHTML = body;
+      grid.appendChild(cell);
+    });
+
+    document.getElementById('reset-progress').addEventListener('click', function () {
+      if (!confirm('Clear all saved quiz scores?')) return;
+      CHAPTERS.forEach(function (c) { localStorage.removeItem('introai_' + c[0]); });
+      location.reload();
+    });
+  </script>
+</body>
+</html>
